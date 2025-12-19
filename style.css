@@ -1,0 +1,255 @@
+/* --- 1. RESET & DASAR --- */
+:root {
+    --primary-color: #007bff;       /* Biru Utama */
+    --primary-hover: #0056b3;
+    --secondary-color: #6c757d;     /* Abu-abu */
+    --success-color: #28a745;       /* Hijau (Hasil Positif) */
+    --danger-color: #dc3545;        /* Merah (Hasil Negatif) */
+    --bg-color: #f4f6f9;            /* Background Halaman */
+    --card-bg: #ffffff;             /* Background Kotak */
+    --text-color: #333333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px; /* Lebar maksimal konten */
+    margin: 0 auto;
+}
+
+/* --- 2. HEADER --- */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+}
+
+/* --- 3. KOMPONEN CARD (KOTAK) --- */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Efek bayangan halus */
+    transition: transform 0.2s ease;
+}
+
+.card h2 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    font-size: 1.5rem;
+    color: #444;
+}
+
+/* --- 4. FORM & INPUT --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="number"], 
+input[type="text"], 
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px rgba(0,123,255, 0.2);
+}
+
+small {
+    display: block;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* --- 5. TOMBOL (BUTTONS) --- */
+button {
+    cursor: pointer;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-calculate {
+    background-color: var(--success-color);
+    color: white;
+    width: 100%;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.btn-calculate:hover {
+    background-color: #218838;
+}
+
+/* --- 6. TABEL INPUT (MATRIKS) --- */
+.table-responsive {
+    overflow-x: auto; /* Agar bisa discroll menyamping jika kolom banyak */
+    margin-bottom: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Lebar minimum agar tidak gepeng */
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Styling khusus input di dalam tabel agar rapi */
+table input, table select {
+    font-size: 0.9rem;
+    padding: 8px;
+    text-align: center;
+}
+
+/* Input Nama Alternatif (Kolom Kiri) */
+.alt-name {
+    text-align: left;
+    font-weight: bold;
+}
+
+/* Header Kriteria: Input Nama, Tipe, Bobot ditumpuk */
+th div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.crit-name {
+    font-weight: bold;
+    background-color: #a8ffb6;
+}
+.crit-type {
+    font-weight: bold;
+    background-color: #fff59f;
+}
+.crit-weight {
+    font-weight: bold;
+    background-color: #ffc2c2;
+}
+
+/* --- 7. TABEL HASIL (RESULT) --- */
+#rankTable th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#rankTable tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#rankTable tr:hover {
+    background-color: #e2e6ea;
+}
+
+/* Juara 1 (Baris Pertama) */
+#rankTable tr:first-child td {
+    background-color: #d4edda;
+    color: #155724;
+    font-weight: bold;
+    border-top: 2px solid #28a745;
+}
+
+/* --- 8. UTILITY --- */
+.hidden {
+    display: none !important;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.header-flex h2 {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.info-text {
+    background-color: #e7f5ff;
+    color: #004085;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+}

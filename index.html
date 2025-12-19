@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK PROMETHEE II - Generic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SPK PROMETHEE II</h1>
+            <p>Sistem Pendukung Keputusan Multi-Kriteria</p>
+        </header>
+
+        <section id="setup-section" class="card">
+            <h2>Langkah 1: Konfigurasi Data</h2>
+            <div class="form-group">
+                <label>Jumlah Alternatif (Baris):</label>
+                <input type="number" id="input-row" placeholder="Contoh: 3" min="2" value="3">
+                <small>Jumlah item yang akan dibandingkan.</small>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Kriteria (Kolom):</label>
+                <input type="number" id="input-col" placeholder="Contoh: 4" min="2" value="4">
+                <small>Jumlah faktor penilaian.</small>
+            </div>
+            <button class="btn-primary" onclick="generateTable()">Buat Tabel Input</button>
+        </section>
+
+        <section id="input-section" class="card hidden">
+            <div class="header-flex">
+                <h2>Langkah 2: Isi Data & Bobot</h2>
+                <button class="btn-secondary" onclick="resetSetup()">Ulangi Setup</button>
+            </div>
+            
+            <p class="info-text">Silakan ubah nama kriteria🟢(opsional), tentukan jenis🟡(Benefit/Cost), bobot🔴, dan nilai masing-masing alternatif.</p>
+
+            <div class="table-responsive">
+                <table id="matrixTable">
+                    <thead id="matrixHead">
+                        </thead>
+                    <tbody id="matrixBody">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="action-area">
+                <button class="btn-calculate" onclick="hitungPromethee()">TENTUKAN PERINGKAT</button>
+            </div>
+        </section>
+
+        <section id="result-section" class="card hidden">
+            <h2>Hasil Perhitungan</h2>
+            <table id="rankTable">
+                <thead>
+                    <tr>
+                        <th>Peringkat</th>
+                        <th>Nama Alternatif</th>
+                        <th>Leaving Flow</th>
+                        <th>Entering Flow</th>
+                        <th>Net Flow</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
